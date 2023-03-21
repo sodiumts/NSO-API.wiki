@@ -49,7 +49,7 @@ state=jJlNyeqgqyskPWKPSewCnxVgBcRcceJiFZogpzgYyLHDjbCRCH
 ``` 
 ### What to do after acquiring the link
 Open it. Once you open it, it will redirect you to the Nintendo login website and ask you to log into your Nintendo account. Once you login, right-click the select this account button and copy link address.\
-![](https://i.imgur.com/2uqEBPN.png)\
+![](https://i.imgur.com/2uqEBPN.png)
 ### Link example:
 ```
 npf71b963c1b7b6d119://auth#
@@ -129,3 +129,195 @@ Both the `"access_token"` and `"id_token"` are used in the API later on, so be s
 ## **4. Acquire account information for login.** 
 To login and acquire the last required key for accessing most parts of the API, nintendo requires a few parameters about the users account. To acquire these parameters a `GET` request has to be sent to https://api.accounts.nintendo.com/2.0.0/users/me
 ### Header of the `GET` request:
+```json
+{
+   "Host":"api.accounts.nintendo.com",
+   "Accept":"application/json",
+   "Accept-Language":"en-US",
+   "Authorization":"Bearer {access_token}",
+   "Accept-Encoding":"gzip,deflate"
+}
+```
+### Parameter explanation:
+**"Authorization"** - This parameter sends an authorization with the request, and requires the bearer to be the `"access_token"` that was acquired at step 3. Replace the {access_token} with the `"access_token"` acquired in step 3.
+### Example response:
+```json
+{
+    "analyticsOptedIn": true,
+    "analyticsOptedInUpdatedAt": 1592808656,
+    "analyticsPermissions": {
+        "internalAnalysis": {
+            "permitted": true,
+            "updatedAt": 1592808656
+        },
+        "targetMarketing": {
+            "permitted": true,
+            "updatedAt": 1592808656
+        }
+    },
+    "birthday": "2000-03-30",
+    "candidateMiis": [],
+    "clientFriendsOptedIn": true,
+    "clientFriendsOptedInUpdatedAt": 0,
+    "country": "LV",
+    "createdAt": 1459870741,
+    "eachEmailOptedIn": {
+        "deals": {
+            "optedIn": true,
+            "updatedAt": 1494401089
+        },
+        "survey": {
+            "optedIn": true,
+            "updatedAt": 1494401089
+        }
+    },
+    "emailOptedIn": true,
+    "emailOptedInUpdatedAt": 1459870741,
+    "emailVerified": true,
+    "gender": "male",
+    "id": "41b16fbd9e0a1203",
+    "isChild": false,
+    "language": "en-US",
+    "mii": {
+        "clientId": "1cfe3a55ed8924d9",
+        "coreData": {
+            "4": "H18VCAgAEwgIAgyMBgFpbYpqghQDCwAgZHJERE0AaQBpAAAAAAAAAAAAAAAAAAAA"
+        },
+        "etag": "7c8d06c2d60ea22f377524c541299240fb7962cf",
+        "favoriteColor": "black",
+        "id": "96166c38919ae156",
+        "imageOrigin": "cdn-mii.accounts.nintendo.com",
+        "imageUriTemplate": "https://{imageOrigin}/2.0.0/mii_images{/id}{/etag}.{format}{?type,expression,width,bgColor,clothesColor,cameraXRotate,cameraYRotate,cameraZRotate,characterXRotate,characterYRotate,characterZRotate,lightXDirection,lightYDirection,lightZDirection,lightDirectionMode,splitDepthOffset,splitMode,instanceCount,instanceRotationMode}",
+        "storeData": {
+            "3": "AwAAQBwbGe8hNjEki8lc2doNUKLA0QAAACxNAGkAaQAAAAAAAAAAAAAAAAAAAF8VAAAfAAJoRBgGNEYUgRIMaA0AACkDUkhQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI06"
+        },
+        "type": "profile",
+        "updatedAt": 1592808586
+    },
+    "nickname": "ポルクス",
+    "region": null,
+    "screenName": "er•••@g••••",
+    "timezone": {
+        "id": "Europe/Riga",
+        "name": "Europe/Riga",
+        "utcOffset": "+02:00",
+        "utcOffsetSeconds": 7200
+    },
+    "updatedAt": 1673971594
+}
+```
+The parameters that matter to us in this case are `"country"` , `"birthday"` , `"language"`. These are going to be passed into the body of the login request later in the document.
+## **5. Acquiring the f-parameter.** 
+The f-parameter is an essential part of logging into the Nintendo Switch Api, but currently the only way to acquire the key is either by using the mobile application, which defeats the whole point of this document, the other way is sending the `"access-token"` to a 3rd party API which generates the f-parameter by hosting an instance of the NSO mobile app inside of an emulator, or hosting your own instance of the emulator. For the sake of simplicity, this documentation will explain getting the f-parameter from the https://api.imink.app/f API. If you wish to host your own, check out https://github.com/imink-app/f-API \
+A `POST` request needs to be sent to: https://api.imink.app/f
+### Body of the `POST` request:
+```json
+{
+   "token":"{access_token}",
+   "hash_method":"{hash_method}"
+}
+```
+### Parameter explanation:
+**"token"** - This parameter has to be the `"access_token"` acquired in step 3. Replace `{access_token}` with the `"access_token"`\
+\
+**"hash_method"** - Either 1 or 2, `{hash_method}` is `1`, the API hashes as number, if it's `2` it hashes as a string. Replace `{hash_method}` with the prefered method.
+### Example response:
+```json
+{
+  "request_id": "c6e9d62d-7c05-4c9a-8f1a-b6d799fdd5ff",
+  "timestamp": 1661355877196,
+  "f": "543f7e9c4f3d3b5254a3772d211a8c093888b32991002c353f278bc8766face4b548f1bdaea24c9a58e5012b"
+}
+```
+All of the parameters from the response will be required in the login request described in the next step.
+## **6. Logging into NSO API and acquiring the `webApiServerCredential`** 
+The last step to access most of the usefull parts of the API is acquiring the webApiServerCredential. To acquire the credential a `POST` request has to be sent to https://api-lp1.znc.srv.nintendo.net/v3/Account/Login
+### Header of the `POST` request:
+```json
+{
+   "Accept":"application/json",
+   "User-Agent":"com.nintendo.znca/{userAgentVersion} (Android/8.0.0)",
+   "X-Platform":"Android",
+   "X-ProductVersion":"{userAgentVersion}",
+   "Content-Type":"application/json;charset=utf-8"
+}
+```
+### Parameter explanation:
+**"User-Agent"** - This defines the version of the mobile application. In this case I was monitoring an android device, so the package name is in the android standard. The `{userAgentVersion}` defines the version of the app, the current version of the app is `2.5.0`. Replace the `{userAgentVersion}` with the latest version. If it doesn't work, you can check the latest version number in the application description on the Google Play Store.\
+\
+**"User-Agent"** - Defines the version of the mobile application. Replace `{userAgentVersion}` with the latest version number of the app.
+### Body of the `POST` request:
+```json
+{
+    "parameter": {
+        "f": "{f_parameter}",
+        "language": "{language}",
+        "naBirthday": "{birthday}",
+        "naCountry": "{country}",
+        "naIdToken": "{access_token}",
+        "requestId": "{request_id}",
+        "timestamp": "{timestamp}"
+    }
+}
+```
+### Parameter explanation:
+**"f"** - This is the `"f_parameter"` acquired in step 5. Replace the `{f_parameter}` with the `"f_parameter"` acquired in that step.  
+\
+**"language"** - This is the `"language"` acquired in step 4. Replace the `{language}` with the `"language"` acquired in that step.  
+\
+**"naBirthday"** - This is the `"birthday"` acquired in step 4.  Replace the `{birthday}` with the `"birthday"` acquired in that step.  
+\
+**"naIdToken"** - This is the `"access_token"` acquired in step 3. Replace the `{access_token}` with the `"access_token"` acquired in that step.  
+\
+**"requestId"**  - This is the `"request_id"` acquired in step 5. Replace the `{request_id}` with the `"request_id"` acquired in that step.  
+\
+**"timestamp"** - This is the `"timestamp"` acquired in step 5. Replace the `{timestamp}` with the `"timestamp"` acquired in that step.  
+### Example response:
+```json
+{
+    "correlationId": "8e51d11c-0986415e",
+    "result": {
+        "firebaseCredential": {
+            "accessToken": "",
+            "expiresIn": 3600
+        },
+        "user": {
+            "etag": "\"44439b277fd74761\"",
+            "id": 6433111839604736,
+            "imageUri": "https://cdn-image-e0d67c509fb203858ebcb2fe3f88c2aa.baas.nintendo.com/1/4c2cca3cb32744cb",
+            "isChildRestricted": false,
+            "links": {
+                "friendCode": {
+                    "id": "1469-4571-0219",
+                    "regenerable": true,
+                    "regenerableAt": 1491503239
+                },
+                "nintendoAccount": {
+                    "membership": {
+                        "active": false
+                    }
+                }
+            },
+            "name": "ポルクス",
+            "nsaId": "af852e51b34af34a",
+            "permissions": {
+                "presence": "FRIENDS"
+            },
+            "presence": {
+                "game": {},
+                "logoutAt": 0,
+                "state": "OFFLINE",
+                "updatedAt": 0
+            },
+            "supportId": "1264-7566-0569-7516-8330-0"
+        },
+        "webApiServerCredential": {
+            "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc0NoaWxkUmVzdHJpY3RlZCI6ZmFsc2UsIm1lbsf8S2cnNoaXAiOnsiYWN0aXZlIjpmYWxzZX0sImF1ZCI6ImY0MTdlMXRpYmpxZDkxY2g5OXU0OWl3ejVzbjljaHkzIiwiZXhwIjoxNjc5MzQ2NDA4LCJpYXQiOjE2Nzka6Gw9MDgsImlzcyI6ImFwaS1scDEuem5jLnNydi5uaW50ZW5kby5uZXQiLCJzdWIiOjY0MzMxMTE4Mzk2MDQ3MzYsInR5cCI6ImlkX3Rva2VuIn0.R4cwYV2V9ZGDSDIqIpwogClFb6--m4inHu0qjb2wbvo",
+            "expiresIn": 7200
+        }
+    },
+    "status": 0
+}
+```
+The `"webApiServerCredential"` is the final key required to access non-game specific services.\
+**The webApiServerCredential is valid for 7200 seconds (2 hours)**
