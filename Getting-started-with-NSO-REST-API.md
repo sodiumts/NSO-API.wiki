@@ -69,7 +69,7 @@ To acquire the next few authorization tokens you will need to have the `session_
 }
 ```
 ### Parameter explanation:
-**"client_id"** - The same `{ClientID}` that was used in step 1. Replace `{ClientID}` with, in my case `71b963c1b7b6d119`  
+**"client_id"** - The same `{ClientID}` that was used in step 1. Replace `{ClientID}` with , in my case `71b963c1b7b6d119`  
 \
 **"session_token_code"** - The `"session_token_code"` acquired from step 1. at the very end. Replace `{session_token_code}` with `"session_token_code"`  
 \
@@ -83,10 +83,10 @@ To acquire the next few authorization tokens you will need to have the `session_
 }
 ```
 The important parameter in the response is `"session_token"`. This will be used in the next steps to acquire further keys for authorization.\
-**The session token is valid for 63072000 seconds (2 years) so you don't have to go through this process every time you wish to use the NSO API.**
+**The session_token is valid for 63072000 seconds (2 years) so you don't have to go through this process every time you wish to use the NSO API.**
 ## **3. Acquire the access_token**
- In order to be able to use the API further nintendo requires the `access_token` and a few parameters that describe the account to log into the API. In order to acquire the `access_token` by sending a `POST` request to https://accounts.nintendo.com/connect/1.0.0/api/token
-### Header of the request:
+ In order to be able to use the API further nintendo requires the `access_token`. In order to acquire the `access_token` by sending a `POST` request to https://accounts.nintendo.com/connect/1.0.0/api/token
+### Header of the `POST` request:
 ```json
 {
    "Headers Host":"accounts.nintendo.com",
@@ -96,7 +96,7 @@ The important parameter in the response is `"session_token"`. This will be used 
    "Accept-Encoding":"gzip, deflate"
 }
 ```
-### Body of the request:
+### Body of the `POST` request:
 ```json
 {
     "client_id": "{ClientID}",
@@ -105,7 +105,7 @@ The important parameter in the response is `"session_token"`. This will be used 
 }
 ```
 ### Parameter explanation:
-**"client_id"** - The same `{ClientID}` that was used in step 1. and 2. Replace `{ClientID}` with with, in my case `71b963c1b7b6d119`  
+**"client_id"** - The same `{ClientID}` that was used in step 1. and 2. Replace `{ClientID}` with, in my case `71b963c1b7b6d119`  
 \
 **"session_token"** - The `session_token` acquired in step 2. Replace `{session_token}` with the `session_token` 
 ### Example response:
@@ -125,4 +125,7 @@ The important parameter in the response is `"session_token"`. This will be used 
 }
 ```
 Both the `"access_token"` and `"id_token"` are used in the API later on, so be sure to save them. \
-**The `"access_token"` is valid for 900 seconds ()**
+**The access_token is valid for 900 seconds (15 minutes)**
+## **4. Acquire account information for login.** 
+To login and acquire the last required key for accessing most parts of the API, nintendo requires a few parameters about the users account. To acquire these parameters a `GET` request has to be sent to https://api.accounts.nintendo.com/2.0.0/users/me
+### Header of the `GET` request:
