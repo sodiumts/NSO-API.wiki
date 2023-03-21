@@ -321,3 +321,8 @@ The last step to access most of the usefull parts of the API is acquiring the we
 ```
 The `"webApiServerCredential"` is the final key required to access non-game specific services.\
 **The webApiServerCredential is valid for 7200 seconds (2 hours)**
+
+***
+
+# What to do next?
+Now with the `"webApiServerCredential"` it is possible to make requests to any of the endpoints described in %INSERT_LINK_TO_DOCUMENTATION%
