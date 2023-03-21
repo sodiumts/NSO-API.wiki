@@ -84,3 +84,5 @@ To acquire the next few authorization tokens you will need to have the `session_
 ```
 The important parameter in the response is `"session_token"`. This will be used in the next steps to acquire further keys for authorization.\
 **The session token is valid for 63072000 seconds (2 years)**
+## **3. Acquire user info to generate `access_token`**
+ 
