@@ -2,7 +2,7 @@
 
 This article describes how to use the reverse engineered REST API that the Nintendo Switch Online mobile app uses to communicate and acquire data with. 
 
-In this documentation there will be:
+This documentation will include the following:
 * Required parameters for headers and bodies of requests.
 * Example responses from the NSO API. 
 * API token descriptions
@@ -29,7 +29,7 @@ The link that needs to be acquired has to have these parameters:
 ```
 ### Parameter explanation:
 
-**"client_id"** - Seems to be the identifier for the server to know that the link is being accessed from the Nintendo app. Always is `71b963c1b7b6d119` if sent from the Android app. Replace `{ClientID}` in the parameters with `71b963c1b7b6d119`\
+**"client_id"** - Seems to be the identifier for the server to know that the link is being accessed from the Nintendo app. The `{ClientID}` always is `71b963c1b7b6d119` if sent from the Android app. Replace `{ClientID}` in the parameters with `71b963c1b7b6d119`\
  \
 **"redirect_uri"** - The redirect link for authorization to the API. Has to have the same `{ClientID}` as the `client_id` parameter. In the final redirect link in the parameter should look like this: `npf71b963c1b7b6d119://auth`\
 \
@@ -83,6 +83,46 @@ To acquire the next few authorization tokens you will need to have the `session_
 }
 ```
 The important parameter in the response is `"session_token"`. This will be used in the next steps to acquire further keys for authorization.\
-**The session token is valid for 63072000 seconds (2 years)**
-## **3. Acquire user info to generate `access_token`**
- 
+**The session token is valid for 63072000 seconds (2 years) so you don't have to go through this process every time you wish to use the NSO API.**
+## **3. Acquire the access_token**
+ In order to be able to use the API further nintendo requires the `access_token` and a few parameters that describe the account to log into the API. In order to acquire the `access_token` by sending a `POST` request to https://accounts.nintendo.com/connect/1.0.0/api/token
+### Header of the request:
+```json
+{
+   "Headers Host":"accounts.nintendo.com",
+   "Content-Type":"application/json; charset=utf-8",
+   "Accept":"application/json",
+   "Accept-Language":"en-US",
+   "Accept-Encoding":"gzip, deflate"
+}
+```
+### Body of the request:
+```json
+{
+    "client_id": "{ClientID}",
+    "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer-session-token",
+    "session_token": "{session_token}"
+}
+```
+### Parameter explanation:
+**"client_id"** - The same `{ClientID}` that was used in step 1. and 2. Replace `{ClientID}` with with, in my case `71b963c1b7b6d119`  
+\
+**"session_token"** - The `session_token` acquired in step 2. Replace `{session_token}` with the `session_token` 
+### Example response:
+```json
+{
+   "access_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6ImI4ODk1YTc2LWIyMWQtNDkzNi1iM2M4LTI2ODUyYTBiYTUyZSIsImprdSI6Imh0dHBzOi8vYWNjb3VudHMubmludGVuZG8uY29tLzEuMC4wL2NlcnRpZmljYXRlcyJ9.eyJzdWIiOiI0MWIxNmZiZDllMGExMjAzIiwiaWF0IjoxNjc5MzM5MjA2LCJleHAiOjE2NzkzNDAxMDYsImFjOnNjcCI6WzAsOCw5LDE3LDIzXSwiYWM6Z3J0Ijo2NCwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5uaW50ZW5kby5jb20iLCJhdWQiOiI3MWI5NjNjMWI3YjZkMTE5IiwianRpIjoiY2QzMmEyMmMtOTI3NS00YmY4LThjMmUtNzUyNTJhNGVmOGRiIiwidHlwIjoidG9rZW4ifQ.D1tUDg23B_L3sPaxOOdZOBxb9SN8j1Tc7gMvbdTDclCATg4o2ezhWm__CQd9QLKjLZXi_w6bxQiY4ooILB_StuM7Z8cREdbfOlzk54NopPxn81lViLFNzwQJ1UYg4mLO7Icm3epuKTJvW9YwzNVVJ3OZ1vUmA2fv_-8-BpyEYI3T0vFaOJwuKYb0FKgjtJhyCsiuA-3yqtV76HnLF2aHtQc_XPBIxjR7zgB3jpWNWs7sxGbZckiBug10vMCieE6nqAPxq0FmIo0WmjRBRe3fEXknukgjxzsrfURX-7lecFj8mwsYyh0yG9yfEmjqvRsujuKUO4YhrUSdcLcCKjEtuA",
+   "expires_in":900,
+   "id_token":"eyJraWQiOiI4OWM5YWE2NS05YTVhLTRlODItOGMzMS1lNmFmNDE3MDBhMDUiLCJhbGciOiJSUzI1NiIsImprdSI6Imh0dHBzOi8vYWNjb3VudHMubmludGVuZG8uY29tLzEuMC4wL2NlcnRpZmljYXRlcyJ9.eyJzdWIiOiI0MWIxNmZiZDllMGExMjAzIiwiaWF0IjoxNjc5MzM5MjA2LCJleHAiOjE2NzkzNDAxMDYsImNvdW50cnkiOiJMViIsImlzcyI6Imh0dHBzOi8vYWNjb3VudHMubmludGVuZG8uY29tIiwianRpIjoiNDQxNTU0NmYtMTU5Mi00YjI4LThmN2UtMzJjMzhlYjEzYTgwIiwiYXRfaGFzaCI6IllTeS1XN3lLeVRaRmNBSzFZOURnekEiLCJhdWQiOiI3MWI5NjNjMWI3YjZkMTE5IiwidHlwIjoiaWRfdG9rZW4ifQ.RzgZUY-AiGQ8axCwEePhooui2CZCX4GwBQorQyob3y4A5YZwex8InXj3l_wK5or8VlpWIaADn1Wh1ItEylqF68k7H8z9SB9d3D_vqjbonUdh4FsakkZTQahF-uHbVnfeiUMbcyBAQcOAhzlsAaqkrNrUJ-IV2nEgK6ccGQ81XXurPGaixhpfkuMTmZBPfYA1ORYeQJD_183kPO50j1t8YpIWXKFwnpTiDII66zBJJmPStYdc4BbKSqNLhtR_mnAU6K2mEONEIP0dJNgOmUFU7L1K4JhS1khdRq9ygDMHN8eXI1431JOErUTwp7OQEXZ86w4BLpVDEJYnhDniJB5TuQ",
+   "scope":[
+      "openid",
+      "user",
+      "user.birthday",
+      "user.mii",
+      "user.screenName"
+   ],
+   "token_type":"Bearer"
+}
+```
+Both the `"access_token"` and `"id_token"` are used in the API later on, so be sure to save them. \
+**The `"access_token"` is valid for 900 seconds ()**
