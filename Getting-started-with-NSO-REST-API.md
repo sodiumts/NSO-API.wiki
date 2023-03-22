@@ -10,7 +10,7 @@ This documentation will include the following:
 ***
 # Acquiring the required API tokens
 
-Nintendo has made it quite difficult to get access to the API outside of the Nintendo Switch Online mobile app, so the process of acquiring valid tokens to use the API is quite convoluded. In this section the process of acquiring the keys will be explained.
+Nintendo has made it quite difficult to get access to the API outside of the Nintendo Switch Online mobile app, so the process of acquiring valid tokens to use the API is quite convoluted. In this section the process of acquiring the keys will be explained.
 
 ## **1. Generate an authorization link for the NSO app.** 
 The link that needs to be acquired has to have these parameters:
