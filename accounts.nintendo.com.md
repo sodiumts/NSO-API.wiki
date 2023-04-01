@@ -2,7 +2,7 @@
 This page for the documentation will describe the behavior of the endpoints for `https://accounts.nintendo.com/`
 
 ***
-### `/connect/1.0.0/api/session_token`
+## `/connect/1.0.0/api/session_token`
 This endpoint is necessary for the login process to get access to the full API and is used to get the `session_token`. This endpoint requires a `POST` request with a `session_token_code` from the link generated on the "Select this account" button after logging in as described in [Getting started with NSO REST API](https://github.com/sodiumts/NSO-API/wiki/Getting-started-with-NSO-REST-API) step #1. The `verifier` is a seed that was used to generate the `session_token_code_challenge` as described in the same section of the document. 'client_id' stays always the same: `71b963c1b7b6d119` \
 The `POST` request response is a `session_token` that is used further in the login process.  
 
@@ -24,5 +24,5 @@ The `POST` request response is a `session_token` that is used further in the log
 **The session_token is valid for 63072000 seconds (2 years)**
 
 ***
-### `/connect/1.0.0/api/token`
+## `/connect/1.0.0/api/token`
 This endpoint is used to 
