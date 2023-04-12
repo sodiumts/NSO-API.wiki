@@ -315,4 +315,4 @@ The `"webApiServerCredential"` is the final key required to access non-game spec
 ***
 
 # What to do next?
-Now with the `"webApiServerCredential"` it is possible to make requests to any of the endpoints described in %INSERT_LINK_TO_DOCUMENTATION%
+Now with the `"webApiServerCredential"` it is possible to make requests to any of the endpoints described in [api-lp1.znc.srv.nintendo.net endpoints](https://github.com/sodiumts/NSO-API/wiki/https:--api-lp1.znc.srv.nintendo.net)
