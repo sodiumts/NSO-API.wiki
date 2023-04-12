@@ -221,7 +221,7 @@ A `POST` request needs to be sent to: https://api.imink.app/f
 ```
 All of the parameters from the response will be required in the login request described in the next step.
 ## **6. Logging into NSO API and acquiring the `webApiServerCredential`** 
-The last step to access most of the usefull parts of the API is acquiring the webApiServerCredential. To acquire the credential a `POST` request has to be sent to https://api-lp1.znc.srv.nintendo.net/v3/Account/Login
+The last step to access most of the useful parts of the API is acquiring the webApiServerCredential. To acquire the credential a `POST` request has to be sent to https://api-lp1.znc.srv.nintendo.net/v3/Account/Login
 ### Header of the `POST` request:
 ```json
 {
