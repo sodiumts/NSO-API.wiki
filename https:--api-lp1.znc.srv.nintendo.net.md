@@ -218,7 +218,279 @@ The endpoint returns a list of mobile app announcements that inform the user abo
     "status": 0
 }
 ```
+***
+## `/v3/Friend/List`
+The endpoint returns a list of the current users friends, the current game they're playing, the playtime they have in it and their online status as well as the last time they were online. \
+To get data from this endpoint the same header as in [/v1/Announcement/List
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/#v1announcementlist) has to be sent in the `POST` request.
+### Example header of `POST` request:
+```json
+{
+  "x-platform" : "Android",
+  "x-productversion" : "2.5.0",
+  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)",
+  "authorization" : "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc0NoaWxkUmVzdHJpY3RlZCI6ZmFsc2UsIm1lbWJlcnNoaXAiOnsiYWN0aXZlIjpmYWxzZX0sImF1ZCI6ImY0MTdlMXRpYmpxZDkxY2g5OXU0OWl3ejVzbjljaHkzIiwiZXhwIjoxNjc5MzQ2NDA4LCJpYXQiOjE2NzkzMzkyMDgsImlzcyI6ImFwaS1scDEuem5jLnNydi5uaW50ZW5kby5uZXQiLCJzdWIiOjY0MzMxMTE4Mzk2MDQ3MzYsInR5cCI6ImlkX3Rva2VuIn0.R4cwYV2V9ZGDSDIqIpwogClFb6--m4inHu0qjb2wbvo"
+}
+```
+### Example response of `POST` request:
+```json
+{
+    "correlationId": "383a2bca-88583af5",
+    "result": {
+        "friends": [
+            {
+                "friendCreatedAt": 1520712401,
+                "id": 4900762031226880,
+                "imageUri": "https://cdn-image-e0d67c509fb203858ebcb2fe3f88c2aa.baas.nintendo.com/1/690fcf410f9ce70d",
+                "isFavoriteFriend": true,
+                "isFriend": true,
+                "isServiceUser": true,
+                "name": "dudeflakes",
+                "nsaId": "9fcf1fc3b5873938",
+                "presence": {
+                    "game": {
+                        "firstPlayedAt": 1565885340,
+                        "imageUri": "https://atum-img-lp1.cdn.nintendo.net/i/c/ab7350c08162486daaa6850b9d96f8d8_512",
+                        "name": "Super Smash Bros. Ultimate",
+                        "shopUri": "https://ec.nintendo.com/apps/01006a800016e000/LV?lang=en-US",
+                        "sysDescription": "",
+                        "totalPlayTime": 12115
+                    },
+                    "logoutAt": 1679338782,
+                    "state": "ONLINE",
+                    "updatedAt": 1679338961
+                }
+            },
+            {
+                "friendCreatedAt": 1593100966,
+                "id": 5441975760125952,
+                "imageUri": "https://cdn-image-e0d67c509fb203858ebcb2fe3f88c2aa.baas.nintendo.com/1/f288531d47070115",
+                "isFavoriteFriend": true,
+                "isFriend": true,
+                "isServiceUser": true,
+                "name": "UndoingLnx",
+                "nsaId": "54f364f9d220ab85",
+                "presence": {
+                    "game": {},
+                    "logoutAt": 1679277235,
+                    "state": "OFFLINE",
+                    "updatedAt": 1679277253
+                }
+            }
+        ]
+    },
+    "status": 0
+}
+```
+***
+## `/v1/Game/ListWebServices`
+This returns a list of services that are usable by the user, mostly if they have a Nintendo Switch Online subscription. The services are for Splatoon games, animal crossing and smash bros. \
+To acquire the the data, a `POST` request has to be sent with the same header as in [/v1/Announcement/List
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/#v1announcementlist) and a body with the same `request_id` acquired from https://github.com/imink-app/f-API as in [/v3/Account/Login](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/_edit#v3accountlogin)
+### Example header of `POST` request:
+```json
+{
+  "x-platform" : "Android",
+  "x-productversion" : "2.5.0",
+  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+}
+```
+### Example body of `POST` request:
+```json
+{
+    "requestId": "d7bafa51-4d73-4b4e-9da3-7633436091e9"
+}
+```
+### Example response of `POST` request:
+```json
+{
+    "correlationId": "d7bafa51-4d73-4b4e-9da3-7633436091e9-cc20e20a",
+    "result": [
+        {
+            "customAttributes": [
+                {
+                    "attrKey": "verifyMembership",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "deepLinkingEnabled",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "fullScreen",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "appNavigationBarBgColor",
+                    "attrValue": "000000"
+                },
+                {
+                    "attrKey": "appStatusBarBgColor",
+                    "attrValue": "000000"
+                }
+            ],
+            "id": 4834290508791808,
+            "imageUri": "https://cdn.znc.srv.nintendo.net/gameWebServices/n84dab60/n84dab60/images/usEn/banner.png",
+            "name": "Splatoon 3",
+            "uri": "https://api.lp1.av5ja.srv.nintendo.net",
+            "whiteList": [
+                "*.av5ja.srv.nintendo.net"
+            ]
+        },
+        {
+            "customAttributes": [
+                {
+                    "attrKey": "verifyMembership",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "deepLinkingEnabled",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "appNavigationBarBgColor",
+                    "attrValue": "82D7AA"
+                },
+                {
+                    "attrKey": "appStatusBarBgColor",
+                    "attrValue": "82D7AA"
+                }
+            ],
+            "id": 4953919198265344,
+            "imageUri": "https://cdn.znc.srv.nintendo.net/gameWebServices/n5b4648f/n5b4648f/images/usEn/banner.png",
+            "name": "Animal Crossing: New Horizons",
+            "uri": "https://web.sd.lp1.acbaa.srv.nintendo.net",
+            "whiteList": [
+                "*.acbaa.srv.nintendo.net"
+            ]
+        },
+        {
+            "customAttributes": [
+                {
+                    "attrKey": "verifyMembership",
+                    "attrValue": "true"
+                },
+                {
+                    "attrKey": "appNavigationBarBgColor",
+                    "attrValue": "A50514"
+                },
+                {
+                    "attrKey": "appStatusBarBgColor",
+                    "attrValue": "A50514"
+                }
+            ],
+            "id": 5598642853249024,
+            "imageUri": "https://cdn.znc.srv.nintendo.net/gameWebServices/n3f32691/n3f32691/images/usEn/banner.png",
+            "name": "Super Smash Bros. Ultimate",
+            "uri": "https://app.smashbros.nintendo.net",
+            "whiteList": [
+                "app.smashbros.nintendo.net"
+            ]
+        },
+        {
+            "customAttributes": [
+                {
+                    "attrKey": "appNavigationBarBgColor",
+                    "attrValue": "E60012"
+                },
+                {
+                    "attrKey": "appStatusBarBgColor",
+                    "attrValue": "E60012"
+                }
+            ],
+            "id": 5741031244955648,
+            "imageUri": "https://cdn.znc.srv.nintendo.net/gameWebServices/splatoon2/images/usEn/banner.png",
+            "name": "Splatoon 2",
+            "uri": "https://app.splatoon2.nintendo.net/",
+            "whiteList": [
+                "app.splatoon2.nintendo.net"
+            ]
+        }
+    ],
+    "status": 0
+}
 
-
-
-
+```
+***
+## `/v3/User/Permissions/ShowSelf`
+This endpoint returns the current status of the user that is shown to friends, as in if friends can see the game the user is playing, best friends, or only you. \
+To acquire the the data, a `POST` request has to be sent with the same header as in [/v1/Announcement/List
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/#v1announcementlist) and a body with the same `request_id` acquired from https://github.com/imink-app/f-API as in [/v3/Account/Login](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/_edit#v3accountlogin)
+### Example header of `POST` request:
+```json
+{
+  "x-platform" : "Android",
+  "x-productversion" : "2.5.0",
+  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+}
+```
+### Example body of `POST` request:
+```json
+{
+    "requestId": "d7bafa51-4d73-4b4e-9da3-7633436091e9"
+}
+```
+### Example response of `POST` request:
+```json
+{
+    "correlationId": "76824e67-0998-4b49-ba50-acb215ef6639-52fe05c3",
+    "result": {
+        "etag": "\"44439b277fd74761\"",
+        "permissions": {
+            "presence": "FRIENDS"
+        }
+    },
+    "status": 0
+}
+```
+***
+## `/v3/User/Permissions/UpdateSelf`
+This endpoint is used to update the status of the user that is seen by friends, as in change the users status visibility from friends, bestfriends, only the user.\
+To update the status, a `POST` request has to be sent with the same header as in [/v1/Announcement/List
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/#v1announcementlist) and a body containing the desireable visibility state.
+### Example header of `POST` request:
+```json
+{
+  "x-platform" : "Android",
+  "x-productversion" : "2.5.0",
+  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+}
+```
+### Example body of `POST` request:
+```json
+{
+    "parameter": {
+        "etag": "\"44439b277fd74761\"",
+        "permissions": {
+            "presence": {
+                "fromValue": "FRIENDS",
+                "toValue": "FAVORITE_FRIENDS"
+            }
+        }
+    }
+}
+```
+`"fromValue"` is the previous value that the current user had, that can be acquired from the [/v3/User/Permissions/ShowSelf
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net#v3userpermissionsshowself)
+`"toValue"` is the desired visibility state of the current user. There are three choices `"FRIENDS"`, `"FAVORITE_FRIENDS"`, `"SELF"`
+***
+## `/v3/Friend/GetUserByFriendCode`
+This endpoint adds a user as a friend to the current user, by providing the switch friend code without the SW prefix at the start. \
+To add a friend, a `POST` request has to be sent with the same header as in [/v1/Announcement/List
+](https://github.com/sodiumts/NSO-API/wiki/https%3A--api-lp1.znc.srv.nintendo.net/#v1announcementlist) and a body containing the desireable switch friend code.
+### Example header of `POST` request:
+```json
+{
+  "x-platform" : "Android",
+  "x-productversion" : "2.5.0",
+  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+}
+```
+### Example body of `POST` request:
+```json
+{
+    "parameter" : {
+       "friendCode": "1241-1241-2512"
+    }
+}
+```
