@@ -6,3 +6,4 @@ This documentation will include the following:
 * Required parameters for headers and bodies of requests.
 * Example responses from the NSO API. 
 * API token descriptions
+* Descriptions for using different endpoints
