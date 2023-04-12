@@ -27,7 +27,7 @@ The `POST` request response is a `session_token` that is used further in the log
 ***
 ## `/connect/1.0.0/api/token`
 This endpoint is used to generate an `access_token` and an `id_token` that is used for the login process and to access the information of the user that the token was acquired from. This endpoint also returns the time the tokens are valid for. \
-The request requires a `POST` type request with a client id that can stay as `71b963c1b7b6d119` and a `s ession_token` acquired from the [/connect/1.0.0/api/session_token](https://github.com/sodiumts/NSO-API/wiki/accounts.nintendo.com/#connect100apisession_token) endpoint.
+The request requires a `POST` type request with a client id that can stay as `71b963c1b7b6d119` and a `s ession_token` acquired from the [/connect/1.0.0/api/session_token](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#connect100apisession_token) endpoint.
 ### Example body of `POST` request:
 ```json
 {
