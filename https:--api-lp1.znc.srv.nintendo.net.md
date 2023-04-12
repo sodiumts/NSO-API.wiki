@@ -4,7 +4,7 @@ This page of the documentation will describe the behaviour of the endpoints for 
 
 ***
 ## `/v3/Account/Login`
-This endpoint is neccesary to acquire the `webApiServerCredential` which will be used in all of the endpoints described in this page as the Authorization Bearer. \
+This endpoint is necessary to acquire the `webApiServerCredential` which will be used in all of the endpoints described in this page as the Authorization Bearer. \
 To acquire data from the endpoint a body and a header has to be sent using the `POST` method specifying the current version of the mobile app **(The current latest version is 2.5.0)**, the `id_token` acquired from the [/connect/1.0.0/api/token](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#connect100apisession_token) and used info acquired from the [https://api.accounts.nintendo.com/2.0.0/users/me
 ](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#httpsapiaccountsnintendocom200usersme) \
 In our case we used an android so the device information will be all android related. It should work on any environment. The `"x-productversion"` is the version of the mobile app and also the, currently 2.5.0 , parameter in "user-agent" has to be changed if the mobile app updates. The app version can be checked in the NSO app details on the PlayStore.
