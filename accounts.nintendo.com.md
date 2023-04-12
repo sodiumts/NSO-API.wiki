@@ -54,7 +54,7 @@ The request requires a `POST` type request with a client id that can stay as `71
 ```
 **The access_token is valid for 900 seconds (15 minutes)**
 ## `https://api.accounts.nintendo.com/2.0.0/users/me`
-To acquire the user information of the current user of the session, a `POST` request needs to be sent to `https://api.accounts.nintendo.com/2.0.0/users/me` with the `access_token` acquired from the [/connect/1.0.0/api/token](https://github.com/sodiumts/NSO-API/wiki/accounts.nintendo.com/connect100apitoken) endpoint as the Authorization Bearer and a specified host in the header for the request.
+This request returns a json object that has the information of the user that was used to generate the `access_token`. To acquire the user information of the current user of the session, a `POST` request needs to be sent to `https://api.accounts.nintendo.com/2.0.0/users/me` with the `access_token` acquired from the [/connect/1.0.0/api/token](https://github.com/sodiumts/NSO-API/wiki/accounts.nintendo.com/connect100apitoken) endpoint as the Authorization Bearer and a specified host in the header for the request.
 ### Example header of `POST` request:
 ```json
 {
