@@ -1,13 +1,3 @@
-# About the Nintendo Switch Online REST API
-
-This article describes how to use the reverse engineered REST API that the Nintendo Switch Online mobile app uses to communicate and acquire data with. 
-
-This documentation will include the following:
-* Required parameters for headers and bodies of requests.
-* Example responses from the NSO API. 
-* API token descriptions
-
-***
 # Acquiring the required API tokens
 
 Nintendo has made it quite difficult to get access to the API outside of the Nintendo Switch Online mobile app, so the process of acquiring valid tokens to use the API is quite convoluted. In this section the process of acquiring the keys will be explained.
