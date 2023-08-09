@@ -79,11 +79,9 @@ The important parameter in the response is `"session_token"`. This will be used 
 ### Header of the `POST` request:
 ```json
 {
-   "Headers Host":"accounts.nintendo.com",
-   "Content-Type":"application/json; charset=utf-8",
-   "Accept":"application/json",
-   "Accept-Language":"en-US",
-   "Accept-Encoding":"gzip, deflate"
+  "Content-Type": "application/json; charset=utf-8",
+  "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 8.0.0)",
+  "Accept": "application/json",
 }
 ```
 ### Body of the `POST` request:
