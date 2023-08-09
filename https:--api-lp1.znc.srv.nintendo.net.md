@@ -5,16 +5,16 @@ This page of the documentation will describe the behaviour of the endpoints for 
 ***
 ## `/v3/Account/Login`
 This endpoint is necessary to acquire the `webApiServerCredential` which will be used in all of the endpoints described in this page as the Authorization Bearer. \
-To acquire data from the endpoint a body and a header has to be sent using the `POST` method specifying the current version of the mobile app **(The current latest version is 2.5.0)**, the `id_token` acquired from the [/connect/1.0.0/api/token](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#connect100apisession_token) and used info acquired from the [https://api.accounts.nintendo.com/2.0.0/users/me
+To acquire data from the endpoint a body and a header has to be sent using the `POST` method specifying the current version of the mobile app **(The current latest version is 2.6.0)**, the `id_token` acquired from the [/connect/1.0.0/api/token](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#connect100apisession_token) and used info acquired from the [https://api.accounts.nintendo.com/2.0.0/users/me
 ](https://github.com/sodiumts/NSO-API/wiki/https:--accounts.nintendo.com#httpsapiaccountsnintendocom200usersme) \
-In our case we used an android so the device information will be all android related. It should work on any environment. The `"x-productversion"` is the version of the mobile app and also the, currently 2.5.0 , parameter in "user-agent" has to be changed if the mobile app updates. The app version can be checked in the NSO app details on the PlayStore.
+In our case we used an android so the device information will be all android related. It should work on any environment. The `"x-productversion"` is the version of the mobile app and also the, currently 2.6.0 , parameter in "user-agent" has to be changed if the mobile app updates. The app version can be checked in the NSO app details on the PlayStore.
 
 ### Example header of `POST` request:
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)"
 }
 ```
 ### Example body of `POST` request:
@@ -90,8 +90,8 @@ The endpoint returns a list of mobile app announcements that inform the user abo
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)",
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)",
   "authorization" : "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc0NoaWxkUmVzdHJpY3RlZCI6ZmFsc2UsIm1lbWJlcnNoaXAiOnsiYWN0aXZlIjpmYWxzZX0sImF1ZCI6ImY0MTdlMXRpYmpxZDkxY2g5OXU0OWl3ejVzbjljaHkzIiwiZXhwIjoxNjc5MzQ2NDA4LCJpYXQiOjE2NzkzMzkyMDgsImlzcyI6ImFwaS1scDEuem5jLnNydi5uaW50ZW5kby5uZXQiLCJzdWIiOjY0MzMxMTE4Mzk2MDQ3MzYsInR5cCI6ImlkX3Rva2VuIn0.R4cwYV2V9ZGDSDIqIpwogClFb6--m4inHu0qjb2wbvo"
 }
 ```
@@ -102,11 +102,11 @@ The endpoint returns a list of mobile app announcements that inform the user abo
     "result": [
         {
             "announcementId": 152,
-            "description": "Thank you for using the Nintendo Switch Online app.\r\n\r\nA new version of the app, Ver. 2.5.0, is now available!\r\n\r\nSee the list of updates below:\r\n\r\n・ Content that appears on the Splatoon™ 3 widgets has been updated.\r\n・ Other minor changes have been implemented.\r\n\r\n---\r\n\r\nWe hope you continue to enjoy the Nintendo Switch Online app!",
+            "description": "Thank you for using the Nintendo Switch Online app.\r\n\r\nA new version of the app, Ver. 2.6.0, is now available!\r\n\r\nSee the list of updates below:\r\n\r\n・ Content that appears on the Splatoon™ 3 widgets has been updated.\r\n・ Other minor changes have been implemented.\r\n\r\n---\r\n\r\nWe hope you continue to enjoy the Nintendo Switch Online app!",
             "distributionDate": 1677722400,
             "forceDisplayEndDate": 253402300799,
             "priority": 0,
-            "title": "Ver. 2.5.0 Update Available"
+            "title": "Ver. 2.6.0 Update Available"
         },
         {
             "announcementId": 142,
@@ -227,8 +227,8 @@ To get data from this endpoint the same header as in [/v1/Announcement/List
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)",
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)",
   "authorization" : "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc0NoaWxkUmVzdHJpY3RlZCI6ZmFsc2UsIm1lbWJlcnNoaXAiOnsiYWN0aXZlIjpmYWxzZX0sImF1ZCI6ImY0MTdlMXRpYmpxZDkxY2g5OXU0OWl3ejVzbjljaHkzIiwiZXhwIjoxNjc5MzQ2NDA4LCJpYXQiOjE2NzkzMzkyMDgsImlzcyI6ImFwaS1scDEuem5jLnNydi5uaW50ZW5kby5uZXQiLCJzdWIiOjY0MzMxMTE4Mzk2MDQ3MzYsInR5cCI6ImlkX3Rva2VuIn0.R4cwYV2V9ZGDSDIqIpwogClFb6--m4inHu0qjb2wbvo"
 }
 ```
@@ -291,8 +291,8 @@ To acquire the the data, a `POST` request has to be sent with the same header as
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)"
 }
 ```
 ### Example body of `POST` request:
@@ -420,8 +420,8 @@ To acquire the the data, a `POST` request has to be sent with the same header as
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)"
 }
 ```
 ### Example body of `POST` request:
@@ -452,8 +452,8 @@ To update the status, a `POST` request has to be sent with the same header as in
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)"
 }
 ```
 ### Example body of `POST` request:
@@ -482,8 +482,8 @@ To add a friend, a `POST` request has to be sent with the same header as in [/v1
 ```json
 {
   "x-platform" : "Android",
-  "x-productversion" : "2.5.0",
-  "user-agent" : "com.nintendo.znca/2.5.0(Android/12)"
+  "x-productversion" : "2.6.0",
+  "user-agent" : "com.nintendo.znca/2.6.0(Android/12)"
 }
 ```
 ### Example body of `POST` request:
