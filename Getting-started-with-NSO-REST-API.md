@@ -233,7 +233,7 @@ The last step to access most of the useful parts of the API is acquiring the web
 }
 ```
 ### Parameter explanation:
-**"User-Agent"** - This defines the version of the mobile application. In this case I was monitoring an android device, so the package name is in the android standard. The `{userAgentVersion}` defines the version of the app, the current version of the app is `2.5.0`. Replace the `{userAgentVersion}` with the latest version. If it doesn't work, you can check the latest version number in the application description on the Google Play Store.\
+**"User-Agent"** - This defines the version of the mobile application. In this case I was monitoring an android device, so the package name is in the android standard. The `{userAgentVersion}` defines the version of the app, the current version of the app is `2.6.0`. Replace the `{userAgentVersion}` with the latest version. If it doesn't work, you can check the latest version number in the application description on the Google Play Store.\
 \
 **"User-Agent"** - Defines the version of the mobile application. Replace `{userAgentVersion}` with the latest version number of the app.
 ### Body of the `POST` request:
